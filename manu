@@ -1,0 +1,9 @@
+pdf.set_font("Arial", size=12)
+pdf.cell(200, 10, f"Le gouvernement certifie que le candidat : {nom}", ln=True, align='C')
+pdf.cell(200, 10, f"Matricule : {matricule}", ln=True, align='C')
+
+# Ajout automatique des notes
+for matiere, note in resultats.items():
+    pdf.cell(200, 10, f"{matiere} : {note}/20", ln=True)
+    
+pdf.output(f"certificat_{matricule}.pdf")
